@@ -93,7 +93,7 @@ EOF;
     {
         if ($this->getOption('register', true)) {
             $this
-                ->useScript(
+                ->addInitializer(
                     <<<EOF
 if (!$.nfFactory) {
     $.nfFactory = $.nfNumeralJs;

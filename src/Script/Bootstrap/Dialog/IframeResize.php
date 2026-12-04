@@ -109,7 +109,7 @@ EOF;
     public function getInitScript()
     {
         $this
-            ->add(
+            ->addInitializer(
                 <<<EOF
 $.dlgresize.init();
 EOF

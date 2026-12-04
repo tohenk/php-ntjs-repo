@@ -107,7 +107,7 @@ EOF;
     public function getInitScript()
     {
         $this
-            ->add(
+            ->addInitializer(
                 <<<EOF
 $.ntgallery();
 EOF

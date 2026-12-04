@@ -193,7 +193,7 @@ EOF;
     public function getInitScript()
     {
         $this
-            ->add(
+            ->addInitializer(
                 <<<EOF
 $.imgop.addHandler('crop', $.imgop.crop.doit, $.imgop.crop);
 EOF

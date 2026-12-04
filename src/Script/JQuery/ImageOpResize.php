@@ -57,7 +57,7 @@ EOF;
     public function getInitScript()
     {
         $this
-            ->add(
+            ->addInitializer(
                 <<<EOF
 $.imgop.addHandler('resize', $.imgop.resize.doit, $.imgop.resize);
 EOF

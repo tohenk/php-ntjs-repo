@@ -57,7 +57,7 @@ EOF;
     public function getInitScript()
     {
         $this
-            ->add(
+            ->addInitializer(
                 <<<EOF
 $.imgop.addHandler('rotate', $.imgop.rotate.doit, $.imgop.rotate);
 EOF

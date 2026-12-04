@@ -86,7 +86,7 @@ EOF;
     public function getInitScript()
     {
         $this
-            ->add(
+            ->addInitializer(
                 <<<EOF
 (() => {
     grecaptcha.my.init();
