@@ -90,22 +90,43 @@ $.formpost = function(form, options) {
         onconfirm: null,
         hasRequired(form) {
             const self = this;
-            let status = false;
+            let focused;
             if (self.errhelper.requiredSelector) {
-                form.find(self.errhelper.requiredSelector).each(function() {
-                    const el = $(this);
-                    if ((el.is('input') || el.is('select') || el.is('textarea')) && el.is(':visible') && !el.is(':disabled')) {
-                        const value = el.val();
-                        if (!value) {
-                            status = true;
-                            self.errhelper.focused = el;
-                            self.errhelper.focusError();
-                            return false;
+                const requiredInputs = form.find(self.errhelper.requiredSelector), radios = {};
+                for (const input of requiredInputs) {
+                    const el = $(input);
+                    if (el.is(':visible') && !el.is(':disabled')) {
+                        if (el.is('input') || el.is('select') || el.is('textarea')) {
+                            const value = el.val();
+                            if (!value) {
+                                focused = el;
+                                break;
+                            }
+                        }
+                        if (el.is('[type="radio"]')) {
+                            if (radios[el.attr('name')] === undefined) {
+                                radios[el.attr('name')] = [null, el];
+                            }
+                            if (el.prop('checked')) {
+                                radios[el.attr('name')][0] = el.val();
+                            }
                         }
                     }
-                });
+                }
+                if (!focused && Object.keys(radios).length) {
+                    for (const [value, el] of Object.values(radios)) {
+                        if (!value) {
+                            focused = el;
+                            break;
+                        }
+                    }
+                }
+                if (focused) {
+                    self.errhelper.focused = focused;
+                    self.errhelper.focusError();
+                }
             }
-            return status;
+            return focused ? true : false;
         },
         formPost(form, url, success_cb, error_cb) {
             let params, request;
